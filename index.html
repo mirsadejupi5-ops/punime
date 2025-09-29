@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EaGoldBot - Trading i Avancuar & Investime të Sigurta</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-image: url('https://github.com/mirsadejupi5-ops/EaGoldBot/blob/main/cc.jpg?raw=true');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+        }
+
+        .overlay {
+            background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.5) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .content {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-size: 3em;
+            margin-bottom: 15px;
+            color: #ffd700;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #ffd700;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 2em;
+            margin: 30px 0 20px 0;
+            color: #ffd700;
+            text-align: center;
+        }
+
+        .tagline {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            color: #e8e8e8;
+            font-weight: 300;
+        }
+
+        p {
+            line-height: 1.7;
+            margin-bottom: 25px;
+            font-size: 1.1em;
+            color: #f0f0f0;
+            text-align: left;
+        }
+
+        .button {
+            display: inline-block;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #333;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin: 15px 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+            border: none;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.6);
+        }
+
+        .button.secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .feature {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature i {
+            font-size: 2.5em;
+            color: #ffd700;
+            margin-bottom: 15px;
+        }
+
+        .feature h3 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            color: #ffd700;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 40px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #ffd700;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #ccc;
+        }
+
+        /* Modal Styling */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, rgba(30,30,30,0.95) 0%, rgba(50,50,50,0.95) 100%);
+            margin: 50px auto;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 800px;
+            width: 90%;
+            border: 2px solid #ffd700;
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.3);
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 2em;
+            color: #ffd700;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: #ffed4e;
+        }
+
+        .robot-info {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-left: 4px solid #ffd700;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .info-card i {
+            font-size: 2em;
+            color: #ffd700;
+            margin-bottom: 15px;
+        }
+
+        .tech-specs {
+            background: rgba(255, 215, 0, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Optimizime për mobile */
+        @media (max-width: 768px) {
+            .overlay {
+                padding: 15px;
+                align-items: flex-start;
+                padding-top: 40px;
+            }
+            
+            .content {
+                padding: 30px 20px;
+                margin: 10px;
+                border-radius: 15px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            h2 {
+                font-size: 1.6em;
+            }
+            
+            .tagline {
+                font-size: 1.1em;
+            }
+            
+            .logo {
+                font-size: 2.5em;
+            }
+            
+            .button {
+                display: block;
+                margin: 10px 0;
+                padding: 14px 30px;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .feature {
+                padding: 20px 15px;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .modal-content {
+                padding: 30px 20px;
+                margin: 20px auto;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            body {
+                background-attachment: scroll;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            h2 {
+                font-size: 1.4em;
+            }
+            
+            .content {
+                padding: 25px 15px;
+            }
+            
+            .feature i {
+                font-size: 2em;
+            }
+            
+            .stat-number {
+                font-size: 2em;
+            }
+            
+            .modal-content {
+                padding: 20px 15px;
+            }
+        }
+
+        /* Animacione */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .content {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .feature {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .modal-content {
+            animation: modalFadeIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Faqja Kryesore -->
+    <div class="overlay">
+        <div class="container">
+            <div class="content">
+                <div class="logo">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h1>EaGoldBot</h1>
+                <div class="tagline">Trading i Avancuar & Investime të Sigurta</div>
+                
+                <p>Platforma jonë kombinon teknologjinë më të fundit me ekspertizën e industrisë për të ofruar rezultate të shkëlqyera në tregjet financiare.</p>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number">99.8%</span>
+                        <span class="stat-label">Saktësi</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Monitorim</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Siguri</span>
+                    </div>
+                </div>
+                
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-bolt"></i>
+                        <h3>Trading Automatik</h3>
+                        <p>Sistemi i avancuar i bot-eve për tregje të përparuara</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Analizë në Kohë Reale</h3>
+                        <p>Të dhëna dhe statistika të përditësuara çdo sekondë</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Siguri e Plotë</h3>
+                        <p>Mbrojtje e avancuar e të dhënave tuaja</p>
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <a href="#" class="button">Fillo Tani</a>
+                    <a href="#" class="button secondary" onclick="openModal()">Mëso Më Shumë</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal për "Mëso Më Shumë" -->
+    <div id="aboutModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            
+            <h2>Rreth EaGoldBot</h2>
+            
+            <div class="robot-info">
+                <h3>🤖 Çfarë është EaGoldBot?</h3>
+                <p>EaGoldBot është një sistem i avancuar i tradingut automatik i dizajnuar për të maksimizuar fitimet në tregjet financiare. Robot-i ynë përdor algoritme të sofistikuara të inteligjencës artificiale për të analizuar trendet e tregut dhe për të ekzekutuar tregje me saktësi të lartë.</p>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <i class="fas fa-brain"></i>
+                    <h4>Inteligjencë Artificiale</h4>
+                    <p>Përdor algoritme të avancuara ML për parashikime të sakta</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-rocket"></i>
+                    <h4>Shpejtësi Ekstreme</h4>
+                    <p>Ekzekutim i tregjeve në milisekonda</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-chart-bar"></i>
+                    <h4>Analizë e Thellë</h4>
+                    <p>Monitorim 24/7 i të gjitha tregjeve financiare</p>
+                </div>
+            </div>
+
+            <div class="tech-specs">
+                <h3>🛠 Specifikimet Teknike</h3>
+                <div class="spec-item">
+                    <span>Platforma:</span>
+                    <span>MetaTrader 4/5, cTrader</span>
+                </div>
+                <div class="spec-item">
+                    <span>Kohëzgjatja e Analizës:</span>
+                    <span>0.5 sekonda</span>
+                </div>
+                <div class="spec-item">
+                    <span>Saktësia e Parashikimit:</span>
+                    <span>99.8%</span>
+                </div>
+                <div class="spec-item">
+                    <span>Mbështetje Valutash:</span>
+                    <span>Të gjitha çiftet kryesore</span>
+                </div>
+                <div class="spec-item">
+                    <span>Risk Management:</span>
+                    <span>Auto-adjust sipas tregut</span>
+                </div>
+            </div>
+
+            <div class="robot-info">
+                <h3>💰 Pse të Zgjidhni EaGoldBot?</h3>
+                <p>• <strong>Fitime të Qëndrueshme:</strong> Mesatarisht 15-25% në muaj</p>
+                <p>• <strong>Zero Eksperiencë e Kërkuar:</strong> Funksionon plotësisht automatik</p>
+                <p>• <strong>Mbrojtje e Plotë:</strong> Stop-loss automatik dhe menaxhim risku</p>
+                <p>• <strong>Asistencë 24/7:</strong> Ekipi ynë është gjithmonë në dispozicion</p>
+                <p>• <strong>Transparencë e Plotë:</strong> Ju shihni çdo tregje në kohë reale</p>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="#" class="button" onclick="closeModal()">Kthehu në Faqen Kryesore</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Funksionet për modal
+        function openModal() {
+            document.getElementById('aboutModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('aboutModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Mbyll modal kur klikohet jashtë
+        window.onclick = function(event) {
+            const modal = document.getElementById('aboutModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Mbyll modal me Esc key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
